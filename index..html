@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Akademik</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo">Akademik</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="index..html" class="nav-item active">
+                            <i class="material-icons">home</i>
+                            <span>Beranda</span>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="index..html" class="nav-item dropdown-toggle">
+                            <i class="material-icons">folder</i>
+                            <span>Data</span>
+                            <i class="material-icons dropdown-icon">arrow_drop_down</i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="siswa.html">Siswa</a></li>
+                            <li><a href="kelas.html">Kelas</a></li>
+                            <li><a href="jurusan.html">Jurusan</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <span class="logo-mobile">Akademik</span>
+                </div>
+                <div class="header-right">
+                    <div class="profile">
+                        <img src="https://via.placeholder.com/40" alt="Profile Picture" class="profile-pic">
+                        <span>Ujang Kedu</span>
+                        <i class="material-icons">arrow_drop_down</i>
+                    </div>
+                </div>
+            </header>
+            
+            <section class="dashboard-section">
+                <h1>Selamat Datang di Dashboard Akademik 👋</h1>
+                <p>Kelola data sekolah dengan lebih mudah dan efisien.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Siswa</h3>
+                        <p>1,250</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Kelas</h3>
+                        <p>50</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Jurusan</h3>
+                        <p>5</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>&copy; 2024 Ujang Kedu. All Rights Reserved.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        document.querySelector('.dropdown-toggle').addEventListener('click', function(e) {
+            e.preventDefault();
+            this.parentNode.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

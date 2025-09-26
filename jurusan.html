@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Jurusan - Dashboard Akademik</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="jurusan.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo">Akademik</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="index..html" class="nav-item">
+                            <i class="material-icons">home</i>
+                            <span>Beranda</span>
+                        </a>
+                    </li>
+                    <li class="dropdown active">
+                        <a href="index..html" class="nav-item dropdown-toggle active">
+                            <i class="material-icons">folder</i>
+                            <span>Data</span>
+                            <i class="material-icons dropdown-icon">arrow_drop_down</i>
+                        </a>
+                        <ul class="dropdown-menu" style="max-height: 200px;">
+                            <li><a href="siswa.html">Siswa</a></li>
+                            <li><a href="kelas.html">Kelas</a></li>
+                            <li><a href="jurusan.html" class="active">Jurusan</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <span class="logo-mobile">Akademik</span>
+                </div>
+                <div class="header-right">
+                    <div class="profile">
+                        <img src="https://via.placeholder.com/40" alt="Profile Picture" class="profile-pic">
+                        <span>Ujang Kedu</span>
+                        <i class="material-icons">arrow_drop_down</i>
+                    </div>
+                </div>
+            </header>
+            
+            <section class="dashboard-section">
+                <div class="header-jurusan">
+                    <h1>Data Seluruh Jurusan</h1>
+                    <button class="add-button"><i class="material-icons">add</i> Tambah Jurusan</button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>ID Jurusan</th>
+                                <th>Nama Jurusan</th>
+                                <th>Jumlah Kelas</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="No">1</td>
+                                <td data-label="ID Jurusan">J-001</td>
+                                <td data-label="Nama Jurusan">Ilmu Pengetahuan Alam (IPA)</td>
+                                <td data-label="Jumlah Kelas">25</td>
+                                <td data-label="Aksi">
+                                    <button class="action-btn edit-btn"><i class="material-icons">edit</i></button>
+                                    <button class="action-btn delete-btn"><i class="material-icons">delete</i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="No">2</td>
+                                <td data-label="ID Jurusan">J-002</td>
+                                <td data-label="Nama Jurusan">Ilmu Pengetahuan Sosial (IPS)</td>
+                                <td data-label="Jumlah Kelas">20</td>
+                                <td data-label="Aksi">
+                                    <button class="action-btn edit-btn"><i class="material-icons">edit</i></button>
+                                    <button class="action-btn delete-btn"><i class="material-icons">delete</i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="No">3</td>
+                                <td data-label="ID Jurusan">J-003</td>
+                                <td data-label="Nama Jurusan">Bahasa</td>
+                                <td data-label="Jumlah Kelas">5</td>
+                                <td data-label="Aksi">
+                                    <button class="action-btn edit-btn"><i class="material-icons">edit</i></button>
+                                    <button class="action-btn delete-btn"><i class="material-icons">delete</i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>&copy; 2024 Ujang Kedu. All Rights Reserved.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modal Tambah Jurusan -->
+    <div id="addMajorModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Tambah Jurusan</h2>
+            <form id="addMajorForm">
+                <input type="hidden" id="editMajorIndex" name="editMajorIndex">
+                <div class="form-group">
+                    <label for="majorId">ID Jurusan:</label>
+                    <input type="text" id="majorId" name="id" required>
+                </div>
+                <div class="form-group">
+                    <label for="majorName">Nama Jurusan:</label>
+                    <input type="text" id="majorName" name="nama" required>
+                </div>
+                <div class="form-group">
+                    <label for="majorClassCount">Jumlah Kelas:</label>
+                    <input type="number" id="majorClassCount" name="jumlahKelas" min="0" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Simpan</button>
+                    <button type="button" class="btn-cancel">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.dropdown-toggle').addEventListener('click', function(e) {
+            e.preventDefault();
+            this.parentNode.classList.toggle('active');
+        });
+
+        // Modal functionality for majors
+        const majorModal = document.getElementById('addMajorModal');
+        const majorAddBtn = document.querySelector('.add-button');
+        const majorCloseBtn = document.querySelector('.close');
+        const majorCancelBtn = document.querySelector('.btn-cancel');
+        const majorForm = document.getElementById('addMajorForm');
+        const majorTbody = document.querySelector('tbody');
+        const majorModalTitle = majorModal.querySelector('h2');
+        const majorSubmitBtn = majorModal.querySelector('.btn-save');
+        const majorEditIndexInput = document.getElementById('editMajorIndex');
+
+        let isMajorEditMode = false;
+        let currentMajorEditIndex = -1;
+
+        // Load majors from localStorage
+        let majors = JSON.parse(localStorage.getItem('majors')) || [
+            { id: 'J-001', nama: 'Ilmu Pengetahuan Alam (IPA)', jumlahKelas: 25 },
+            { id: 'J-002', nama: 'Ilmu Pengetahuan Sosial (IPS)', jumlahKelas: 20 },
+            { id: 'J-003', nama: 'Bahasa', jumlahKelas: 5 }
+        ];
+
+        function renderMajorTable() {
+            majorTbody.innerHTML = '';
+            majors.forEach((major, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td data-label="No">${index + 1}</td>
+                    <td data-label="ID Jurusan">${major.id}</td>
+                    <td data-label="Nama Jurusan">${major.nama}</td>
+                    <td data-label="Jumlah Kelas">${major.jumlahKelas}</td>
+                    <td data-label="Aksi">
+                        <button class="action-btn edit-btn" data-index="${index}"><i class="material-icons">edit</i></button>
+                        <button class="action-btn delete-btn" data-index="${index}"><i class="material-icons">delete</i></button>
+                    </td>
+                `;
+                majorTbody.appendChild(row);
+            });
+            localStorage.setItem('majors', JSON.stringify(majors));
+
+            // Add event listeners for edit and delete buttons after rendering
+            majorTbody.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.closest('.edit-btn').getAttribute('data-index'));
+                    editMajor(index);
+                });
+            });
+
+            majorTbody.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.closest('.delete-btn').getAttribute('data-index'));
+                    deleteMajor(index);
+                });
+            });
+        }
+
+        function editMajor(index) {
+            isMajorEditMode = true;
+            currentMajorEditIndex = index;
+            const major = majors[index];
+            document.getElementById('majorId').value = major.id;
+            document.getElementById('majorName').value = major.nama;
+            document.getElementById('majorClassCount').value = major.jumlahKelas;
+            majorEditIndexInput.value = index;
+            majorModalTitle.textContent = 'Edit Jurusan';
+            majorSubmitBtn.textContent = 'Update';
+            majorModal.style.display = 'block';
+        }
+
+        // Show modal for add
+        majorAddBtn.addEventListener('click', () => {
+            isMajorEditMode = false;
+            currentMajorEditIndex = -1;
+            majorEditIndexInput.value = '';
+            majorModalTitle.textContent = 'Tambah Jurusan';
+            majorSubmitBtn.textContent = 'Simpan';
+            majorForm.reset();
+            majorModal.style.display = 'block';
+        });
+
+        // Close modal
+        function closeMajorModal() {
+            majorModal.style.display = 'none';
+            isMajorEditMode = false;
+            currentMajorEditIndex = -1;
+            majorEditIndexInput.value = '';
+            majorModalTitle.textContent = 'Tambah Jurusan';
+            majorSubmitBtn.textContent = 'Simpan';
+            majorForm.reset();
+        }
+
+        majorCloseBtn.addEventListener('click', closeMajorModal);
+        majorCancelBtn.addEventListener('click', closeMajorModal);
+
+        // Form submit handler
+        majorForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('majorId').value;
+            const nama = document.getElementById('majorName').value;
+            const jumlahKelas = parseInt(document.getElementById('majorClassCount').value);
+
+            if (isMajorEditMode && currentMajorEditIndex >= 0) {
+                // Update existing major
+                majors[currentMajorEditIndex] = { id, nama, jumlahKelas };
+            } else {
+                // Add new major
+                majors.push({ id, nama, jumlahKelas });
+            }
+
+            renderMajorTable();
+            closeMajorModal();
+        });
+
+        // Delete major with confirmation
+        function deleteMajor(index) {
+            if (confirm('Apakah Anda yakin ingin menghapus jurusan ini?')) {
+                majors.splice(index, 1);
+                renderMajorTable();
+            }
+        }
+
+        // Initial render
+        renderMajorTable();
+    </script>
+</body>
+</html>

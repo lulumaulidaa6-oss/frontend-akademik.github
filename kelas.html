@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Siswa - Dashboard Akademik</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo">Akademik</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="index..html" class="nav-item">
+                            <i class="material-icons">home</i>
+                            <span>Beranda</span>
+                        </a>
+                    </li>
+                    <li class="dropdown active">
+                        <a href="index..html" class="nav-item dropdown-toggle active">
+                            <i class="material-icons">folder</i>
+                            <span>Data</span>
+                            <i class="material-icons dropdown-icon">arrow_drop_down</i>
+                        </a>
+                        <ul class="dropdown-menu" style="max-height: 200px;">
+                            <li><a href="siswa.html">Siswa</a></li>
+                            <li><a href="kelas.html" class="active">Kelas</a></li>
+                            <li><a href="jurusan.html">Jurusan</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <span class="logo-mobile">Akademik</span>
+                </div>
+                <div class="header-right">
+                    <div class="profile">
+                        <img src="https://via.placeholder.com/40" alt="Profile Picture" class="profile-pic">
+                        <span>Ujang Kedu</span>
+                        <i class="material-icons">arrow_drop_down</i>
+                    </div>
+                </div>
+            </header>
+            
+            <section class="dashboard-section">
+                <div class="header-kelas">
+                    <h1>Data Siswa Kelas 10 IPA 1</h1>
+                    <button class="add-button"><i class="material-icons">add</i> Tambah Siswa</button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>NIS</th>
+                                <th>Nama Siswa</th>
+                                <th>Jenis Kelamin</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="No">1</td>
+                                <td data-label="NIS">12345678</td>
+                                <td data-label="Nama Siswa">Dodi Kurniawan</td>
+                                <td data-label="Jenis Kelamin">Laki-laki</td>
+                                <td data-label="Aksi">
+                                    <button class="action-btn edit-btn"><i class="material-icons">edit</i></button>
+                                    <button class="action-btn delete-btn"><i class="material-icons">delete</i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="No">2</td>
+                                <td data-label="NIS">12345679</td>
+                                <td data-label="Nama Siswa">Fitri Indah Sari</td>
+                                <td data-label="Jenis Kelamin">Perempuan</td>
+                                <td data-label="Aksi">
+                                    <button class="action-btn edit-btn"><i class="material-icons">edit</i></button>
+                                    <button class="action-btn delete-btn"><i class="material-icons">delete</i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="No">3</td>
+                                <td data-label="NIS">12345680</td>
+                                <td data-label="Nama Siswa">Budi Santoso</td>
+                                <td data-label="Jenis Kelamin">Laki-laki</td>
+                                <td data-label="Aksi">
+                                    <button class="action-btn edit-btn"><i class="material-icons">edit</i></button>
+                                    <button class="action-btn delete-btn"><i class="material-icons">delete</i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>&copy; 2024 Ujang Kedu. All Rights Reserved.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modal Tambah Siswa Kelas -->
+    <div id="addClassStudentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Tambah Siswa</h2>
+            <form id="addClassStudentForm">
+                <input type="hidden" id="editClassIndex" name="editClassIndex">
+                <div class="form-group">
+                    <label for="classNis">NIS:</label>
+                    <input type="text" id="classNis" name="nis" required>
+                </div>
+                <div class="form-group">
+                    <label for="classNama">Nama Siswa:</label>
+                    <input type="text" id="classNama" name="nama" required>
+                </div>
+                <div class="form-group">
+                    <label for="classJenisKelamin">Jenis Kelamin:</label>
+                    <select id="classJenisKelamin" name="jenisKelamin" required>
+                        <option value="">Pilih Jenis Kelamin</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Simpan</button>
+                    <button type="button" class="btn-cancel">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.dropdown-toggle').addEventListener('click', function(e) {
+            e.preventDefault();
+            this.parentNode.classList.toggle('active');
+        });
+
+        // Modal functionality for class students
+        const classModal = document.getElementById('addClassStudentModal');
+        const classAddBtn = document.querySelector('.add-button');
+        const classCloseBtn = document.querySelector('.close');
+        const classCancelBtn = document.querySelector('.btn-cancel');
+        const classForm = document.getElementById('addClassStudentForm');
+        const classTbody = document.querySelector('tbody');
+        const classModalTitle = classModal.querySelector('h2');
+        const classSubmitBtn = classModal.querySelector('.btn-save');
+        const classEditIndexInput = document.getElementById('editClassIndex');
+
+        let isClassEditMode = false;
+        let currentClassEditIndex = -1;
+
+        // Load class students from localStorage
+        let classStudents = JSON.parse(localStorage.getItem('classStudents')) || [
+            { nis: '12345678', nama: 'Dodi Kurniawan', jenisKelamin: 'Laki-laki' },
+            { nis: '12345679', nama: 'Fitri Indah Sari', jenisKelamin: 'Perempuan' },
+            { nis: '12345680', nama: 'Budi Santoso', jenisKelamin: 'Laki-laki' }
+        ];
+
+        function renderClassTable() {
+            classTbody.innerHTML = '';
+            classStudents.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td data-label="No">${index + 1}</td>
+                    <td data-label="NIS">${student.nis}</td>
+                    <td data-label="Nama Siswa">${student.nama}</td>
+                    <td data-label="Jenis Kelamin">${student.jenisKelamin}</td>
+                    <td data-label="Aksi">
+                        <button class="action-btn edit-btn" data-index="${index}"><i class="material-icons">edit</i></button>
+                        <button class="action-btn delete-btn" data-index="${index}"><i class="material-icons">delete</i></button>
+                    </td>
+                `;
+                classTbody.appendChild(row);
+            });
+            localStorage.setItem('classStudents', JSON.stringify(classStudents));
+
+            // Add event listeners for edit and delete buttons after rendering
+            classTbody.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.closest('.edit-btn').getAttribute('data-index'));
+                    editClassStudent(index);
+                });
+            });
+
+            classTbody.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.closest('.delete-btn').getAttribute('data-index'));
+                    deleteClassStudent(index);
+                });
+            });
+        }
+
+        function editClassStudent(index) {
+            isClassEditMode = true;
+            currentClassEditIndex = index;
+            const student = classStudents[index];
+            document.getElementById('classNis').value = student.nis;
+            document.getElementById('classNama').value = student.nama;
+            document.getElementById('classJenisKelamin').value = student.jenisKelamin;
+            classEditIndexInput.value = index;
+            classModalTitle.textContent = 'Edit Siswa';
+            classSubmitBtn.textContent = 'Update';
+            classModal.style.display = 'block';
+        }
+
+        // Show modal for add
+        classAddBtn.addEventListener('click', () => {
+            isClassEditMode = false;
+            currentClassEditIndex = -1;
+            classEditIndexInput.value = '';
+            classModalTitle.textContent = 'Tambah Siswa';
+            classSubmitBtn.textContent = 'Simpan';
+            classForm.reset();
+            classModal.style.display = 'block';
+        });
+
+        // Close modal
+        function closeClassModal() {
+            classModal.style.display = 'none';
+            isClassEditMode = false;
+            currentClassEditIndex = -1;
+            classEditIndexInput.value = '';
+            classModalTitle.textContent = 'Tambah Siswa';
+            classSubmitBtn.textContent = 'Simpan';
+            classForm.reset();
+        }
+
+        classCloseBtn.addEventListener('click', closeClassModal);
+        classCancelBtn.addEventListener('click', closeClassModal);
+
+        // Form submit handler
+        classForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nis = document.getElementById('classNis').value;
+            const nama = document.getElementById('classNama').value;
+            const jenisKelamin = document.getElementById('classJenisKelamin').value;
+
+            if (isClassEditMode && currentClassEditIndex >= 0) {
+                // Update existing student
+                classStudents[currentClassEditIndex] = { nis, nama, jenisKelamin };
+            } else {
+                // Add new student
+                classStudents.push({ nis, nama, jenisKelamin });
+            }
+
+            renderClassTable();
+            closeClassModal();
+        });
+
+        // Delete student with confirmation
+        function deleteClassStudent(index) {
+            if (confirm('Apakah Anda yakin ingin menghapus siswa ini?')) {
+                classStudents.splice(index, 1);
+                renderClassTable();
+            }
+        }
+
+        // Initial render
+        renderClassTable();
+    </script>
+</body>
+</html>
